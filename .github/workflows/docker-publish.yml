@@ -39,5 +39,5 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           tags: |
-            sabianrobi/frameshelf-frontend:latest
-            sabianrobi/frameshelf-frontend:${{ steps.get_version.outputs.version }}
+            sabianrobi/partydj-frontend:latest
+            sabianrobi/partydj-frontend:${{ steps.get_version.outputs.version }}
