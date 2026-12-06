@@ -4,6 +4,8 @@ import authReducer from "./auth/authSlice";
 import partyReducer from "./party/partySlice";
 import spotifyReducer from "./spotify/spotifySlice";
 
+const DEBUG = Boolean(import.meta.env.VITE_DEBUG.toLowerCase() === "true");
+
 export const store = configureStore({
   reducer: {
     [apiSlice.reducerPath]: apiSlice.reducer,
@@ -12,7 +14,7 @@ export const store = configureStore({
     spotify: spotifyReducer
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
-  devTools: process.env.NODE_ENV !== "production"
+  devTools: DEBUG
 });
 
 export type RootState = ReturnType<typeof store.getState>;

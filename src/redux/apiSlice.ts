@@ -12,8 +12,10 @@ import {
 
 // const mutex = new Mutex();
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:8080/api/v1",
+  baseUrl: BACKEND_URL,
   credentials: "include"
 });
 
