@@ -9,6 +9,7 @@ import AuthProvider from "./layout/routing/AuthProvider";
 import "./main.css";
 import { store } from "./redux/store";
 import { router } from "./routing/routes";
+import { BackendInfoUpdater } from "./layout/footer/BackendInfoUpdater";
 
 const root = document.getElementById("root") as HTMLDivElement;
 
@@ -16,6 +17,7 @@ ReactDOM.createRoot(root).render(
   <StrictMode>
     <Provider store={store}>
       <AuthProvider>
+        <BackendInfoUpdater />
         <Flowbite theme={{ theme: customTheme }}>
           <RouterProvider router={router} />
         </Flowbite>

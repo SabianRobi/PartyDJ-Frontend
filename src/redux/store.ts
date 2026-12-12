@@ -3,6 +3,7 @@ import { apiSlice } from "./apiSlice";
 import authReducer from "./auth/authSlice";
 import partyReducer from "./party/partySlice";
 import spotifyReducer from "./spotify/spotifySlice";
+import { backendInfoSlice } from "./backend/backendSlice";
 
 const DEBUG = Boolean(import.meta.env.VITE_DEBUG.toLowerCase() === "true");
 
@@ -11,7 +12,8 @@ export const store = configureStore({
     [apiSlice.reducerPath]: apiSlice.reducer,
     auth: authReducer,
     party: partyReducer,
-    spotify: spotifyReducer
+    spotify: spotifyReducer,
+    backend: backendInfoSlice.reducer
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
   devTools: DEBUG
