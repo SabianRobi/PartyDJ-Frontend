@@ -42,6 +42,8 @@ export const partyApi = apiSlice.injectEndpoints({
 
     getPartyByName: builder.query<PartyResponse, GetPartyRequest>({
       query: (data) => `/party/${data.name}`,
+
+      // eslint-disable-next-line @typescript-eslint/unbound-method
       async onQueryStarted(_, { dispatch, queryFulfilled, getState }) {
         await queryFulfilled
           .then(({ data }) =>

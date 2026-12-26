@@ -1,4 +1,5 @@
 import { useAppSelector } from "#/redux/hooks";
+import { env } from "#/env";
 import type { HTMLProps } from "react";
 import { FaGithub } from "react-icons/fa6";
 
@@ -6,7 +7,7 @@ type FooterProps = HTMLProps<HTMLDivElement>;
 
 const Footer = (props: FooterProps) => {
   const currentYear = new Date().getFullYear();
-  const appVersion = import.meta.env.VITE_APP_VERSION;
+  const appVersion = env.appVersion;
   const backendVersion = useAppSelector((state) => state.backend.info?.build.version);
 
   return (

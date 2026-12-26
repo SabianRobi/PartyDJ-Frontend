@@ -38,15 +38,16 @@ const Join = () => {
         console.error("Failed to join party: ", error);
         errorToast("Failed to join party!");
 
-        // TODO: handle error messages
-        // if (error.status === 409) {
-        //   setError("name", {});
-        // } else {
-        //   setError("root", {
-        //     type: "custom",
-        //     message: "Something went wrong, please try again later.",
-        //   });
-        // }
+        /* TODO: handle error messages
+        if (error.status === 409) {
+          setError("name", {});
+        } else {
+          setError("root", {
+            type: "custom",
+            message: "Something went wrong, please try again later.",
+          });
+        }
+          */
       });
   };
 

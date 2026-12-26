@@ -9,11 +9,14 @@ export const googleApi = apiSlice.injectEndpoints({
 
     getGoogleToken: builder.query<PlatformTokenResponse, void>({
       query: () => "/platforms/google/token",
-      //   async onQueryStarted(_, { dispatch, queryFulfilled }) {
-      //     await queryFulfilled
-      //       .then(({ data }) => dispatch(setSpotifyToken(data.token)))
-      //       .catch(() => dispatch(clearSpotifyToken()));
-      //   },
+
+      /* TODO: Uncomment this when we want to store the token in the redux store
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+          await queryFulfilled
+            .then(({ data }) => dispatch(setGoogleToken(data.token)))
+            .catch(() => dispatch(clearGoogleToken()));
+        }
+      */
       providesTags: ["GoogleToken"]
     }),
 

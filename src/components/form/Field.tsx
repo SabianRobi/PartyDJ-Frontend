@@ -43,9 +43,8 @@ const Field = <FromType extends FieldValues>({
           type={type === "password" ? (hidden ? "password" : "text") : type}
           id={name}
           name={name}
-          className={`${
-            errors[name] ? "rounded-br-none" : ""
-          } ${inputClassNames} transition-all duration-150 bg-secondary w-full border-0 rounded-2xl rounded-tl-none h-full focus:border-tertiary focus:border-1`}
+          className={`${errors[name] ? "rounded-br-none" : ""
+            } ${inputClassNames} transition-all duration-150 bg-secondary w-full border-0 rounded-2xl rounded-tl-none h-full focus:border-tertiary focus:border-1`}
           placeholder={inputPlaceholder}
         />
         {type === "password" && (

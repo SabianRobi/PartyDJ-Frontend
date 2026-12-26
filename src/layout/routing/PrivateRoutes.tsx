@@ -13,6 +13,7 @@ const PrivateRoutes = () => {
   return !user ? (
     <Navigate to="/" replace />
   ) : (
+
     //  TODO: Replace with loading spinner
     <Suspense fallback={<div>Loading...</div>}>
       <Outlet />

@@ -17,11 +17,10 @@ const Layout = () => {
           <div className="flex flex-col min-h-screen">
             <Navbar />
             <div
-              className={`flex-grow m-2 ${
-                ["/auth/login", "/auth/register", "/party/join", "/party/create"].includes(currentPath)
-                  ? "grid place-items-center"
-                  : ""
-              }`}
+              className={`flex-grow m-2 ${["/auth/login", "/auth/register", "/party/join", "/party/create"].includes(currentPath)
+                ? "grid place-items-center"
+                : ""
+                }`}
             >
               <Outlet />
             </div>

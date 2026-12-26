@@ -7,6 +7,7 @@ type ErrorMessage = {
 
 const GeneralError = () => {
   const error = useRouteError();
+
   console.error(error);
 
   const errorMessage: ErrorMessage = {
@@ -16,6 +17,9 @@ const GeneralError = () => {
 
   if (isRouteErrorResponse(error)) {
     errorMessage.statusText = error.statusText;
+
+    // React Router's error.data is not typed
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
     errorMessage.message = error.data.message;
   }
 

@@ -116,6 +116,7 @@ const ModalContent = (props: ModalContentProps) => {
       currentUsername: user?.username ?? "",
       data: { email: data.email, username: user?.username ?? "" }
     };
+
     updateUserDetails("email", toSubmit);
   };
 
@@ -124,6 +125,7 @@ const ModalContent = (props: ModalContentProps) => {
       currentUsername: user?.username ?? "",
       data: { email: user?.email ?? "", username: data.username }
     };
+
     updateUserDetails("username", toSubmit);
   };
 
@@ -140,7 +142,7 @@ const ModalContent = (props: ModalContentProps) => {
         console.info("Successfully edited " + field + "!");
         successToast(`Successfully edited ${field}!`);
       })
-      .catch((error) => {
+      .catch((error: GeneralErrorResponse) => {
         if (error.status === 409) {
           methods.setError(field, {
             type: "custom",
@@ -170,8 +172,8 @@ const ModalContent = (props: ModalContentProps) => {
         console.info("Successfully deleted account!");
         successToast("Successfully deleted account!");
       })
-      .catch((error) => {
-        if (error.data.detail === "Validation failure") {
+      .catch((error: GeneralErrorResponse) => {
+        if (error.data.errors.detail === "Validation failure") {
           methods.setError("confirmChoice", {
             type: "custom",
             message: "Should agree."
@@ -203,6 +205,7 @@ const ModalContent = (props: ModalContentProps) => {
         return handleEditUsernameSubmit(data as EditUsernameInput);
       case FormInputEnum.DeleteAccountInput:
         return handleDeleteAccountSubmit(data as DeleteAccountInput);
+
       default:
         return null;
     }

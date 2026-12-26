@@ -4,8 +4,9 @@ import authReducer from "./auth/authSlice";
 import partyReducer from "./party/partySlice";
 import spotifyReducer from "./spotify/spotifySlice";
 import { backendInfoSlice } from "./backend/backendSlice";
+import { env } from "#/env";
 
-const DEBUG = Boolean(import.meta.env.VITE_DEBUG.toLowerCase() === "true");
+const DEBUG = env.debug;
 
 export const store = configureStore({
   reducer: {

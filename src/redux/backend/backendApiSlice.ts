@@ -18,8 +18,7 @@ export const backendApiSlice = apiSlice.injectEndpoints({
                 } catch {
                     throw Error("Something went wrong during getting the backend info.");
                 }
-            },
-
+            }
         })
     })
 });

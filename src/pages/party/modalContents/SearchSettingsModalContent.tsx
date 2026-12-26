@@ -41,8 +41,11 @@ const SearchSettingsModalContent = () => {
         <CardRow
           name="Count"
           value={getValues("settings.spotify.limit")}
-          // icon={<FontAwesomeIcon icon={faPen} className="text-orange" />}
-          // onIconClick={handleOpenEditUsernameModal}
+
+        /* TODO: Idk
+        icon={<FontAwesomeIcon icon={faPen} className="text-orange" />}
+        onIconClick={handleOpenEditUsernameModal}
+        */
         />
       </Card>
 
@@ -61,8 +64,11 @@ const SearchSettingsModalContent = () => {
         <CardRow
           name="Count"
           value={getValues("settings.youTube.limit")}
-          // icon={<FontAwesomeIcon icon={faPen} className="text-orange" />}
-          // onIconClick={handleOpenEditUsernameModal}
+
+        /* TODO: Idk
+        icon={<FontAwesomeIcon icon={faPen} className="text-orange" />}
+        onIconClick={handleOpenEditUsernameModal}
+        */
         />
       </Card>
     </div>

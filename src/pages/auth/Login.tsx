@@ -2,6 +2,7 @@ import Field from "#/components/form/Field";
 import MyForm from "#/components/form/MyForm";
 import { errorToast, successToast } from "#/components/utils";
 import { useLoginMutation } from "#/redux/auth/authApiSlice";
+import { type GeneralErrorResponse } from "#/redux/types";
 import { useEffect } from "react";
 import { type SubmitHandler, FormProvider, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
@@ -33,7 +34,7 @@ const Login = () => {
 
         void navigate("/");
       })
-      .catch((error) => {
+      .catch((error: GeneralErrorResponse) => {
         console.error("Failed to log in: ", error);
         errorToast("Login failed!");
 
@@ -54,6 +55,7 @@ const Login = () => {
   // Remove root error message on any input change
   useEffect(() => {
     const subscription = watch(() => clearErrors());
+
     return () => subscription.unsubscribe();
   }, [watch, clearErrors]);
 

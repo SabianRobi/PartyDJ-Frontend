@@ -22,6 +22,7 @@ export const authApi = apiSlice.injectEndpoints({
     login: builder.mutation<UserResponse, LoginData>({
       query: (data) => {
         const bodyFormData = new FormData();
+
         bodyFormData.append("username", data.username);
         bodyFormData.append("password", data.password);
 

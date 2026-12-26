@@ -44,9 +44,8 @@ const Party = () => {
   });
 
   const onSubmit: SubmitHandler<SearchFormInput> = (data) => {
-    console.log(data);
-
     const platforms: EPlatformType[] = [];
+
     if (data.settings.spotify.enabled) {
       platforms.push(EPlatformType.SPOTIFY);
     }

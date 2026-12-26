@@ -47,15 +47,16 @@ const Create = () => {
         console.error("Failed to create party: ", error);
         errorToast("Failed to crete party!");
 
-        // TODO: handle error messages
-        // if (error.status === 409) {
-        //   setError("name", {});
-        // } else {
-        //   setError("root", {
-        //     type: "custom",
-        //     message: "Something went wrong, please try again later.",
-        //   });
-        // }
+        /* TODO: handle error messages
+        if (error.status === 409) {
+          setError("name", {});
+        } else {
+          setError("root", {
+            type: "custom",
+            message: "Something went wrong, please try again later.",
+          });
+        }
+          */
       });
   };
 
